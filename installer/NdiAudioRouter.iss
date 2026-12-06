@@ -1,7 +1,8 @@
-; Instal·lador d'NDI Audio Router (Inno Setup 6)
+; Instal·lador d'EMET NDI AUDIO (Inno Setup 6)
 ; Ús local:  iscc /DMyAppVersion=1.0.0 installer\NdiAudioRouter.iss   (cal haver executat publish.bat abans)
 
-#define MyAppName "NDI Audio Router"
+#define MyAppName "EMET NDI AUDIO"
+#define OldAppName "NDI Audio Router"
 #define MyAppExe  "NdiAudioRouter.exe"
 #ifndef MyAppVersion
   #define MyAppVersion "1.0.0"
@@ -11,13 +12,13 @@
 AppId={{6F1D9B52-3C7A-4E0B-9A41-5D2E8C7B1A90}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher=jaumetis
+AppPublisher=EMET
 AppPublisherURL=https://github.com/jaumetis/ndi_audio_router
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\dist
-OutputBaseFilename=NdiAudioRouter-Setup-{#MyAppVersion}
+OutputBaseFilename=EMET-NDI-AUDIO-Setup-{#MyAppVersion}
 SetupIconFile=..\app.ico
 UninstallDisplayIcon={app}\{#MyAppExe}
 Compression=lzma2
@@ -38,8 +39,13 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\publish\{#MyAppExe}"; DestDir: "{app}"; Flags: ignoreversion
 
+[InstallDelete]
+; dreceres amb el nom antic
+Type: files; Name: "{autoprograms}\{#OldAppName}.lnk"
+Type: files; Name: "{autodesktop}\{#OldAppName}.lnk"
+
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
+Name: "{autoprograms}\EMET\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: desktopicon
 
 [Run]

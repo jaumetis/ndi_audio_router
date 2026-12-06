@@ -1,4 +1,6 @@
-# NDI Audio Router (Windows)
+# EMET NDI AUDIO (Windows)
+
+*(abans NDI Audio Router)* · Interfície en català, castellà i anglès.
 
 Emet un stream NDI d'àudio de 8 canals amb enrutament lliure des de qualsevol entrada
 (WASAPI o ASIO), monitor SOLO i una imatge de vídeo amb vúmetres, noms de canal i estadístiques.

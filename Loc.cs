@@ -4,7 +4,7 @@ using System.Globalization;
 namespace NdiAudioRouter;
 
 /// <summary>
-/// Traduccions (català / anglès). Des de XAML: {Binding [Clau], Source={x:Static local:Loc.I}}
+/// Traduccions (català / anglès / castellà). Des de XAML: {Binding [Clau], Source={x:Static local:Loc.I}}
 /// Des de codi: Loc.T("Clau") o Loc.F("Clau", arguments). En canviar d'idioma tota la interfície s'actualitza sola.
 /// </summary>
 public sealed class Loc : INotifyPropertyChanged
@@ -12,27 +12,31 @@ public sealed class Loc : INotifyPropertyChanged
     public static Loc I { get; } = new();
     public static string Lang { get; private set; } = "ca";
     public static bool IsEnglish => Lang == "en";
+    public static bool IsSpanish => Lang == "es";
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public string this[string key] => T(key);
 
-    /// <summary>"ca" o "en". Qualsevol altre valor = català.</summary>
+    /// <summary>"ca", "en" o "es". Qualsevol altre valor = català.</summary>
     public static void SetLanguage(string? lang)
     {
-        Lang = lang == "en" ? "en" : "ca";
+        Lang = lang is "en" or "es" ? lang : "ca";
         I.PropertyChanged?.Invoke(I, new PropertyChangedEventArgs("Item[]"));   // refresca tots els {Binding [Clau]}
     }
 
-    /// <summary>Idioma inicial si l'usuari encara no n'ha triat cap: català si Windows és en català o castellà, si no anglès.</summary>
+    /// <summary>Idioma inicial si l'usuari encara no n'ha triat cap: el de Windows si és català o castellà, si no anglès.</summary>
     public static string DefaultFromSystem()
     {
         var c = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        return c is "ca" or "es" ? "ca" : "en";
+        return c is "ca" or "es" ? c : "en";
     }
 
-    public static string T(string key) =>
-        D.TryGetValue(key, out var v) ? (Lang == "en" ? v.en : v.ca) : key;
+    public static string T(string key)
+    {
+        if (Lang == "es" && ES.TryGetValue(key, out var es)) return es;
+        return D.TryGetValue(key, out var v) ? (Lang == "en" ? v.en : v.ca) : key;
+    }
 
     public static string F(string key, params object[] args) =>
         string.Format(CultureInfo.CurrentCulture, T(key), args);
@@ -40,7 +44,7 @@ public sealed class Loc : INotifyPropertyChanged
     static readonly Dictionary<string, (string ca, string en)> D = new()
     {
         // ---- Capçalera ----
-        ["AppTitle"] = ("NDI Audio Router", "NDI Audio Router"),
+        ["AppTitle"] = ("EMET NDI AUDIO", "EMET NDI AUDIO"),
         ["AppSubtitle"] = ("8 canals · enrutament lliure · WASAPI i ASIO", "8 channels · free routing · WASAPI & ASIO"),
         ["StreamName"] = ("Nom de l'stream NDI", "NDI stream name"),
         ["Start"] = ("Inicia", "Start"),
@@ -131,7 +135,7 @@ public sealed class Loc : INotifyPropertyChanged
         ["StopConfirmTitle"] = ("Atura l'stream", "Stop the stream"),
         ["StopConfirmText"] = ("Vols aturar l'stream NDI?\n\nEls receptors deixaran de rebre àudio.",
                                "Stop the NDI stream?\n\nReceivers will stop getting audio."),
-        ["CloseTitle"] = ("Tanca NDI Audio Router", "Close NDI Audio Router"),
+        ["CloseTitle"] = ("Tanca EMET NDI AUDIO", "Close EMET NDI AUDIO"),
         ["CloseText"] = ("Què vols fer?\n\nTancar el programa atura l'stream.\nAmagar-lo a la safata deixa l'stream emetent.",
                          "What do you want to do?\n\nClosing the program stops the stream.\nHiding it to the tray keeps the stream running."),
         ["BtnCloseProgram"] = ("Tanca el programa", "Close program"),
@@ -145,5 +149,99 @@ public sealed class Loc : INotifyPropertyChanged
         // ---- Imatge de l'stream (vídeo NDI) ----
         ["VidStats"] = ("Receptors: {0}   NDI: {1}   Àudio: {2}   Temps: {3}", "Receivers: {0}   NDI: {1}   Audio: {2}   Time: {3}"),
         ["VidNoInput"] = ("Cap entrada oberta", "No input open"),
+    };
+    // ---- Castellà ----
+    static readonly Dictionary<string, string> ES = new()
+    {
+        ["AppTitle"] = "EMET NDI AUDIO",
+        ["AppSubtitle"] = "8 canales · enrutamiento libre · WASAPI y ASIO",
+        ["StreamName"] = "Nombre del stream NDI",
+        ["Start"] = "Iniciar",
+        ["Stop"] = "Detener",
+        ["NdiV2"] = "Audio NDI v2 (compatibilidad)",
+        ["LanguageTip"] = "Idioma de la interfaz",
+        ["StatusStopped"] = "Detenido",
+        ["StatusRunning"] = "En marcha",
+        ["StatusNdiInit"] = "NDI no se ha podido inicializar (solo monitor)",
+        ["StatusNdiCreate"] = "No se ha podido crear el emisor NDI (solo monitor)",
+        ["StatusNdiMissing"] = "No se encuentra NDI Runtime x64 (solo monitor)",
+        ["AsioTitle"] = "DRIVER ASIO",
+        ["AsioDriver"] = "Driver",
+        ["AsioMonitorOut"] = "Salida de monitor ASIO",
+        ["AsioConnect"] = "Conectar",
+        ["AsioDisconnect"] = "Desconectar",
+        ["AsioDisconnected"] = "Desconectado",
+        ["AsioNone"] = "No se ha detectado ningún driver ASIO",
+        ["AsioPick"] = "Elige un driver",
+        ["AsioConnected"] = "Conectado · {0} entradas",
+        ["AsioConnectedMon"] = " · monitor en salidas {0}-{1}",
+        ["AsioError"] = "Error: {0}",
+        ["AsioMonNone"] = "Ninguna (monitor por WASAPI)",
+        ["AsioMonPair"] = "Salidas {0}-{1}",
+        ["AsioNoInputs"] = "El driver no tiene entradas de audio.",
+        ["AsioFewOutputs"] = "El driver solo tiene {0} salidas.",
+        ["AsioReset"] = "El driver ASIO pide reiniciar (cambio de frecuencia o de buffer). Vuelve a conectar.",
+        ["AsioStopped"] = "ASIO detenido: {0}",
+        ["AsioInputDesc"] = "{0} Hz, {1} entradas",
+        ["RoutesTitle"] = "ENRUTAMIENTO · ENTRADA → CANAL NDI",
+        ["AddRoute"] = "+ Añadir ruta",
+        ["RefreshDevices"] = "Actualizar dispositivos",
+        ["ColActive"] = "Activo",
+        ["ColInput"] = "Entrada",
+        ["ColSrcCh"] = "Canal origen",
+        ["ColNdiCh"] = "Canal NDI",
+        ["ColGain"] = "Ganancia (dB)",
+        ["ChannelsTitle"] = "SALIDA NDI · 8 CANALES",
+        ["ChannelsHint"] = "Los nombres de canal también salen en la imagen del stream",
+        ["ChannelDefault"] = "Canal {0}",
+        ["NamePlaceholder"] = "Nombre",
+        ["Solo"] = "SOLO",
+        ["Mute"] = "MUTE",
+        ["IdOsc"] = "ID/OSC",
+        ["GenTitle"] = "ID / OSC",
+        ["GenId"] = "ID · voz «Channel number N»",
+        ["GenOsc"] = "OSC · tono de ajuste",
+        ["GenFreq"] = "Frecuencia del tono (Hz)",
+        ["GenLevel"] = "Nivel: {0} dBFS",
+        ["MuteAll"] = "MUTE TODOS",
+        ["GenAll"] = "ID/OSC TODOS",
+        ["VoiceNotReady"] = "Voz: no preparada",
+        ["VoiceGenerating"] = "Voz: generando…",
+        ["VoiceReady"] = "Voz: {0}",
+        ["VoiceNoEnglish"] = " (no hay voz en inglés instalada: pronunciación aproximada)",
+        ["VoiceFail"] = "Voz no disponible: {0}",
+        ["MonitorTitle"] = "MONITOR Y DIAGNÓSTICO",
+        ["MonDevice"] = "Salida de monitor (WASAPI, si no se usa ASIO)",
+        ["MonVolume"] = "Volumen de monitor",
+        ["DefaultDevice"] = "Dispositivo por defecto",
+        ["DiagStopped"] = "Detenido",
+        ["DiagNdiOk"] = "NDI: OK",
+        ["DiagNdiNo"] = "NDI: NO (solo monitor)",
+        ["DiagAudioRecv"] = " | audio {0} | receptores: {1}",
+        ["DiagCycles"] = " | ciclos: {0}",
+        ["DiagRoutes"] = " | rutas: {0} | entradas abiertas: {1}",
+        ["DiagMonAsio"] = " | monitor: ASIO",
+        ["DiagMonWasapi"] = " | monitor: WASAPI",
+        ["DiagMonFail"] = " | monitor: NO se ha podido abrir",
+        ["DiagMonNoSolo"] = " | monitor: sin SOLO",
+        ["DiagInput"] = "\n• {0} [{1}] — recibido {2} KB",
+        ["DiagLastError"] = "\nÚltimo error: {0}",
+        ["InputDesc"] = "{0} Hz, {1} can., {2} bit {3}",
+        ["ErrOpenInput"] = "No se puede abrir '{0}': {1}",
+        ["ErrMonitor"] = "Monitor: {0}",
+        ["ErrEngine"] = "Motor de audio: {0}",
+        ["StopConfirmTitle"] = "Detener el stream",
+        ["StopConfirmText"] = "¿Quieres detener el stream NDI?\n\nLos receptores dejarán de recibir audio.",
+        ["CloseTitle"] = "Cerrar EMET NDI AUDIO",
+        ["CloseText"] = "¿Qué quieres hacer?\n\nCerrar el programa detiene el stream.\nOcultarlo en la bandeja deja el stream emitiendo.",
+        ["BtnCloseProgram"] = "Cerrar el programa",
+        ["BtnHideTray"] = "Ocultar en la bandeja",
+        ["BtnCancel"] = "Cancelar",
+        ["BtnStopStream"] = "Detener el stream",
+        ["TrayShow"] = "Mostrar la ventana",
+        ["TrayClose"] = "Cerrar el programa",
+        ["TrayBalloon"] = "Sigue en marcha en segundo plano.",
+        ["VidStats"] = "Receptores: {0}   NDI: {1}   Audio: {2}   Tiempo: {3}",
+        ["VidNoInput"] = "Ninguna entrada abierta",
     };
 }

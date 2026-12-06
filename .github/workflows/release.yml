@@ -47,11 +47,11 @@ jobs:
         run: |
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer\NdiAudioRouter.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC ha fallat" }
-          Copy-Item publish\NdiAudioRouter.exe "dist\NdiAudioRouter-portable-${{ steps.ver.outputs.version }}.exe"
+          Copy-Item publish\NdiAudioRouter.exe "dist\EMET-NDI-AUDIO-portable-${{ steps.ver.outputs.version }}.exe"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NdiAudioRouter-${{ steps.ver.outputs.version }}
+          name: EMET-NDI-AUDIO-${{ steps.ver.outputs.version }}
           path: dist/*.exe
 
       - name: Publica la Release
@@ -59,6 +59,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
-          name: NDI Audio Router ${{ steps.ver.outputs.version }}
+          name: EMET NDI AUDIO ${{ steps.ver.outputs.version }}
           files: dist/*.exe
           generate_release_notes: true

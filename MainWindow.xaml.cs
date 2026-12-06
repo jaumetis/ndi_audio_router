@@ -69,7 +69,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         // Configuració desada
-        if (Loc.IsEnglish) LangEn.IsChecked = true; else LangCa.IsChecked = true;
+        if (Loc.IsEnglish) LangEn.IsChecked = true; else if (Loc.IsSpanish) LangEs.IsChecked = true; else LangCa.IsChecked = true;
         NdiName.Text = _settings.NdiName;
         ChkV2.IsChecked = _settings.AudioV2;
         MonVol.Value = _settings.MonitorVolume;
@@ -125,7 +125,7 @@ public partial class MainWindow : Window
     void Lang_Checked(object sender, RoutedEventArgs e)
     {
         if (!_ready) return;
-        ApplyLanguage(sender == LangEn ? "en" : "ca");
+        ApplyLanguage(sender == LangEn ? "en" : sender == LangEs ? "es" : "ca");
     }
 
     void ApplyLanguage(string lang)
@@ -494,7 +494,7 @@ public partial class MainWindow : Window
         try { icon = System.Drawing.Icon.ExtractAssociatedIcon(Environment.ProcessPath!) ?? System.Drawing.SystemIcons.Application; }
         catch { icon = System.Drawing.SystemIcons.Application; }
 
-        _tray = new System.Windows.Forms.NotifyIcon { Text = "NDI Audio Router", Icon = icon, Visible = true };
+        _tray = new System.Windows.Forms.NotifyIcon { Text = "EMET NDI AUDIO", Icon = icon, Visible = true };
         var menu = new System.Windows.Forms.ContextMenuStrip();
         _trayShow = menu.Items.Add(Loc.T("TrayShow"), null, (_, _) => ShowFromTray());
         _trayClose = menu.Items.Add(Loc.T("TrayClose"), null, (_, _) => { _forceClose = true; Close(); });
@@ -523,7 +523,7 @@ public partial class MainWindow : Window
                 e.Cancel = true;
                 EnsureTray();
                 Hide();
-                _tray?.ShowBalloonTip(2000, "NDI Audio Router", Loc.T("TrayBalloon"), System.Windows.Forms.ToolTipIcon.Info);
+                _tray?.ShowBalloonTip(2000, "EMET NDI AUDIO", Loc.T("TrayBalloon"), System.Windows.Forms.ToolTipIcon.Info);
                 return;
             }
         }

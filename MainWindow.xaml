@@ -28,6 +28,8 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,36,0">
+                        <Image Source="/Assets/emet_logo.png" Height="30" HorizontalAlignment="Left" Margin="0,0,0,6"
+                               RenderOptions.BitmapScalingMode="HighQuality" ToolTip="emet"/>
                         <TextBlock Text="{Binding [AppTitle], Source={x:Static local:Loc.I}}"
                                    FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
                         <TextBlock Text="{Binding [AppSubtitle], Source={x:Static local:Loc.I}}"
@@ -53,6 +55,8 @@
                                              ToolTip="Català" Checked="Lang_Checked"/>
                                 <RadioButton x:Name="LangEn" Content="EN" GroupName="lang" Style="{StaticResource SegButton}"
                                              ToolTip="English" Checked="Lang_Checked"/>
+                                <RadioButton x:Name="LangEs" Content="ES" GroupName="lang" Style="{StaticResource SegButton}"
+                                             ToolTip="Español" Checked="Lang_Checked"/>
                             </StackPanel>
                         </Border>
                         <StackPanel Orientation="Horizontal" Margin="0,14,2,0" HorizontalAlignment="Right">

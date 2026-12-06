@@ -149,7 +149,7 @@ public class RouteSettings
 public class AppSettings
 {
     public string NdiName { get; set; } = "Audio PC";
-    public string? Language { get; set; }          // "ca" / "en" (null = segons Windows)
+    public string? Language { get; set; }          // "ca" / "en" / "es" (null = segons Windows)
     public string[] ChannelNames { get; set; } = Array.Empty<string>();
     public double MonitorVolume { get; set; } = 1;
     public bool AudioV2 { get; set; } = true;

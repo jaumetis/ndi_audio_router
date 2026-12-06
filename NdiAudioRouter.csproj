@@ -11,13 +11,17 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>1.0.0</Version>
-    <Product>NDI Audio Router</Product>
-    <AssemblyTitle>NDI Audio Router</AssemblyTitle>
+    <Product>EMET NDI AUDIO</Product>
+    <Company>EMET</Company>
+    <AssemblyTitle>EMET NDI AUDIO</AssemblyTitle>
     <UseWindowsForms>true</UseWindowsForms>   <!-- només per a la icona de la safata (NotifyIcon) -->
   </PropertyGroup>
   <ItemGroup>
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\emet_logo.png" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Speech" Version="8.0.0" />
